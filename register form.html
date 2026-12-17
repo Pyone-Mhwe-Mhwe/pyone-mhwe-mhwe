@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            margin: 5px;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        fieldset {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 130px;
+        }
+
+        textarea {
+            width: 235px;
+            height: 45px;
+        }
+
+        .buttons {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Parul University</h1>
+
+    <h2>Student Registration Form</h2>
+
+    <p>Department of Computer Science & Engineering</p>
+
+    <form id="registrationForm">
+
+        <!-- Personal Information -->
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <label>
+                Full Name:
+                <input type="text" placeholder="Enter full name" required>
+            </label>
+            <br>
+
+            <label>
+                Enrollment Number:
+                <input type="text" required>
+            </label>
+            <br>
+
+            <label>
+                Email:
+                <input type="email" required>
+            </label>
+            <br>
+
+            <label>
+                Mobile Number:
+                <input type="tel" required>
+            </label>
+            <br>
+
+            <label>
+                Date of Birth:
+                <input type="date" required>
+            </label>
+            <br>
+
+            Gender:
+            <label>
+                <input type="radio" name="gender" value="Male" required>
+                Male
+            </label>
+
+            <label>
+                <input type="radio" name="gender" value="Female">
+                Female
+            </label>
+
+            <label>
+                <input type="radio" name="gender" value="Other">
+                Other
+            </label>
+            <br>
+
+            <label>
+                Address:<br>
+                <textarea required></textarea>
+            </label>
+
+        </fieldset>
+
+        <!-- Academic Information -->
+        <fieldset>
+            <legend>Academic Information</legend>
+
+            <label>
+                Branch:
+                <select required>
+                    <option value="">Select Branch</option>
+                    <option>Computer Science & Engineering</option>
+                    <option>Information Technology</option>
+                    <option>Mechanical Engineering</option>
+                    <option>Civil Engineering</option>
+                    <option>Electrical Engineering</option>
+                </select>
+            </label>
+            <br>
+
+            <label>
+                Semester:
+                <select required>
+                    <option>1st Semester</option>
+                    <option>2nd Semester</option>
+                    <option>3rd Semester</option>
+                    <option>4th Semester</option>
+                    <option>5th Semester</option>
+                    <option selected>6th Semester</option>
+                    <option>7th Semester</option>
+                    <option>8th Semester</option>
+                </select>
+            </label>
+            <br>
+
+            <label>
+                Division:
+                <input type="text" value="6CSE6">
+            </label>
+            <br>
+
+            Technical Skills:<br>
+
+            <label>
+                <input type="checkbox" name="skills" value="HTML">
+                HTML
+            </label>
+
+            <label>
+                <input type="checkbox" name="skills" value="CSS">
+                CSS
+            </label>
+
+            <label>
+                <input type="checkbox" name="skills" value="JavaScript">
+                JavaScript
+            </label>
+
+            <label>
+                <input type="checkbox" name="skills" value="Python">
+                Python
+            </label>
+
+            <label>
+                <input type="checkbox" name="skills" value="Java">
+                Java
+            </label>
+
+            <label>
+                <input type="checkbox" name="skills" value="SQL">
+                SQL
+            </label>
+            <br>
+
+            <label>
+                GitHub Profile:
+                <input type="url" placeholder="https://github.com/user">
+            </label>
+            <br>
+
+            <label>
+                Upload Resume:
+                <input type="file" accept=".pdf,.doc,.docx">
+            </label>
+
+        </fieldset>
+
+        <!-- Account Information -->
+        <fieldset>
+            <legend>Account Information</legend>
+
+            <label>
+                Password:
+                <input type="password" id="password" required>
+            </label>
+            <br>
+
+            <label>
+                Confirm Password:
+                <input type="password" id="confirmPassword" required>
+            </label>
+
+        </fieldset>
+
+        <label>
+            <input type="checkbox" required>
+            I Agree to the terms and conditions.
+        </label>
+
+        <br>
+
+        <div class="buttons">
+            <button type="submit">Register</button>
+            <button type="reset">Reset</button>
+        </div>
+
+    </form>
+
+    <hr>
+
+    <p>Department of CSE | Parul University</p>
+
+    <script>
+        document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let password =
+                document.getElementById("password").value;
+
+            let confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Registration Successful!");
+
+        });
+    </script>
+
+</body>
+</html>
